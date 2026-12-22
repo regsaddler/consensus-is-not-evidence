@@ -1,0 +1,5 @@
+{
+  "claim": "bridge-open",
+  "reports": {"ada": "radio", "ben": "feed", "cam": "digest"},
+  "sources": {"radio": [], "feed": null, "digest": ["radio", "feed"]}
+}

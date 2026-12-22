@@ -1,0 +1,11 @@
+{
+  "claim": "bridge-open",
+  "reports": {"ada": "radio", "ben": "feed", "cam": "digest", "dev": "map", "eve": "dispatch"},
+  "sources": {
+    "radio": [],
+    "feed": [],
+    "digest": [],
+    "map": [],
+    "dispatch": []
+  }
+}
