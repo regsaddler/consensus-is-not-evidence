@@ -1,19 +1,13 @@
 # Consensus Is Not Evidence of Independence
 
-**Five reports say the bridge is open. How many independent checks were there?**
+![Five reports trace back to one bulletin. How many independent checks of the bridge were there?](assets/cover.png)
 
-The radio cites a bulletin. The map quotes a feed that cites the same
-bulletin. A digest cites both. Count the reports and you get five. Follow
-the citations and you reach one bulletin. The number of eyewitnesses is
-still unknown.
+**The radio and the map both say the bridge is open.** The radio cites
+a bulletin, while the map quotes a feed. Follow the feed one step further
+and you're back at the bulletin.
 
-Here's what the first example prints:
-
-```text
-bridge-open | reports: 5 | declared roots: 1 | ONE_DECLARED_ROOT
-  bulletin <- ada, ben, cam, dev, eve
-Neither accuracy nor independence is established.
-```
+All five reports lead to the same source. The citations tell you who
+repeated the news, but not who saw the bridge.
 
 ## Follow the reports
 
@@ -21,23 +15,40 @@ Run from the repository root with Python 3.13 or 3.14. No extra packages are nee
 
 ```sh
 python3 -IB trace_sources.py examples/echo.json
+```
+
+```text
+bridge-open | reports: 5 | declared roots: 1 | ONE_DECLARED_ROOT
+  bulletin <- ada, ben, cam, dev, eve
+Neither accuracy nor independence is established.
+```
+
+## Change the sources, keep the story
+
+The second example leaves the claim, reporters and immediate citations
+alone but lists each outlet as an origin.
+
+```sh
 python3 -IB trace_sources.py examples/separate.json
 ```
 
-Now run `python3 -IB trace_sources.py examples/gap.json`. The feed lists
-no origin, so the tool flags Ben and Cam and exits with code 1. Cam's
-other citation still leads to the radio.
+What if the feed's origin is unknown? In the third example the tool flags
+Ben and Cam even though Cam's other citation still leads to the radio.
+Expect exit code 1.
 
-| Example | Reports | Declared roots | Result |
-| --- | ---: | ---: | --- |
-| [Echo](examples/echo.json) | 5 | 1 | All paths end at one bulletin. |
-| [Separate](examples/separate.json) | 5 | 5 | No shared root is listed. |
-| [Gap](examples/gap.json) | 3 | 1 | Two reports depend on a feed of unknown origin. |
+```sh
+python3 -IB trace_sources.py examples/gap.json
+```
 
-The first two files keep the claim, reporters and immediate citations
-identical. Only the declared lineage changes. Different labels do not
-prove independent observations. A single bulletin might be right; all
-five sources might be wrong. The examples are fictional, not travel advice.
+| Example | Reports | Declared roots |
+| --- | ---: | ---: |
+| [Echo](examples/echo.json) | 5 | 1 |
+| [Separate](examples/separate.json) | 5 | 5 |
+| [Gap](examples/gap.json) | 3 | 1 |
+
+**Five different labels don't prove five independent observations.**
+A single bulletin might be right. All five sources might be wrong.
+The examples are fictional, not travel advice.
 
 ## Read the graph
 
@@ -79,7 +90,7 @@ root so the test runner can find the examples.
 
 ## License
 
-The [MIT License](LICENSE) covers the code, tests, examples and documentation.
+The [MIT License](LICENSE) covers the code, tests, examples, cover art and documentation.
 Use of the Difference Theory name or logo does not imply endorsement.
 
 [Report a concern](SECURITY.md) · [Difference Theory](https://differencetheory.com/)
