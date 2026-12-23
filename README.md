@@ -83,10 +83,12 @@ The tests check the root-to-reporter mapping, including the case where a
 digest cites two outlets that repeat the same source. Run from the project
 root so the test runner can find the examples.
 
-## Two related checks
+## Related checks
 
-- **Boundary Snapshot**: two release logs have identical counts. Which one says yes?
-- **Decision Diff**: a source goes missing. Which decisions depended on it?
+- [Boundary Snapshot](https://github.com/regsaddler/boundary-snapshot) · Two release logs agree on all twelve counts. Why does one say yes and the other no?
+- [Decision Diff](https://github.com/regsaddler/decision-diff) · The photo terms disappeared. Does the layout need another review?
+- [Chief of Staff Lite](https://github.com/regsaddler/chief-of-staff-lite) · Two yes votes hide a change in the approval rule. Does each role still have an independent veto? Try one yes instead.
+- [Semantic Entropy: the failed extension](https://github.com/regsaddler/semantic-entropy#the-failure-up-front) · In one recorded test, the models agreed on a stale answer.
 
 ## License
 
